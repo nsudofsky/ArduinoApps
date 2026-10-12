@@ -1,0 +1,3 @@
+name: Ping-Pong Scoreboard
+icon: 🏓
+description: Shows the laptop ping-pong game on the LED matrix (ball + paddle while playing, an X on a miss, the record streak between rallies) from MQTT topic ME193/Rogers/Tasha/game.
