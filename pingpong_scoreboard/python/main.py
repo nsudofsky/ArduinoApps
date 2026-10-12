@@ -59,10 +59,16 @@ def to_row(y):
 
 
 last_drawn = None
+shown_test = False
 
 
 def loop():
-    global last_drawn
+    global last_drawn, shown_test
+    if not shown_test:                    # orientation check: should read "12" normally
+        print("test pattern: 12")
+        Bridge.call("number", 12)
+        time.sleep(3)
+        shown_test = True
     with lock:
         cur = latest
 

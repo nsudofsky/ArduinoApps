@@ -8,6 +8,11 @@
 #include <Arduino_LED_Matrix.h>
 
 const int COLS = 13, ROWS = 8;
+
+// How the matrix is mounted relative to how you look at it. A backwards "3"
+// (looks like an E) means MIRROR_X should flip; upside-down digits mean MIRROR_Y.
+const bool MIRROR_X = true;
+const bool MIRROR_Y = false;
 Arduino_LED_Matrix matrix;
 uint8_t frame[COLS * ROWS];
 
@@ -18,7 +23,10 @@ const uint8_t DIGITS[10][5] = {
 };
 
 void setPixel(int col, int row, uint8_t level = 255) {
-  if (col >= 0 && col < COLS && row >= 0 && row < ROWS) frame[row * COLS + col] = level;
+  if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return;
+  if (MIRROR_X) col = COLS - 1 - col;
+  if (MIRROR_Y) row = ROWS - 1 - row;
+  frame[row * COLS + col] = level;
 }
 
 void drawDigit(int d, int col0, int row0) {
