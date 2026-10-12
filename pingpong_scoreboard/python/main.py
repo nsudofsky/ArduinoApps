@@ -18,7 +18,7 @@ TOPIC = "ME193/Rogers/Tasha/game"      # must match GAME_TOPIC in play.py
 CLIENT_ID = "ME193-Tasha-scoreboard"
 
 COLS, ROWS = 13, 8
-FLIP_X = False      # set True if the ball moves the wrong way left/right
+FLIP_X = True       # ball/paddle left-right (digits are handled by MIRROR_X in the sketch)
 FLIP_Y = False      # set True if the ball comes from the wrong end
 TIMEOUT = 3.0       # no update for this long -> blank the matrix
 
