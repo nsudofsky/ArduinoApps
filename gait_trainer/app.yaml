@@ -1,0 +1,6 @@
+name: Gait Trainer
+icon: 🏃
+description: Ankle-worn MPU-6050 that tells standing, walking, running and biking apart with two models (peak acceleration in one direction vs. a decision tree on all 6 IMU channels). Open the web page on your phone to record, train and watch both models live.
+
+bricks:
+  - arduino:web_ui
