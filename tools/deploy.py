@@ -14,6 +14,7 @@ Works on macOS, Linux and Windows 10+ (uses the built-in ssh and scp).
 If the board is plugged in over USB and `adb` is installed, that is used first;
 otherwise it falls back to ssh over the network addresses in HOSTS.
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -49,6 +50,10 @@ def run(cmd, check=True, timeout=None, quiet=False):
 
 def find_adb_board():
     """Return ('adb', None) if exactly one board answers over USB, else None."""
+    # Arduino App Lab ships its own adb; use it if adb isn't installed separately.
+    for applab_adb in sorted(Path.home().glob(
+            "Library/Application Support/arduino_applab_workspace/arduino15/data/packages/arduino/tools/adb/*/adb")):
+        os.environ["PATH"] = f"{applab_adb.parent}{os.pathsep}{os.environ['PATH']}"
     if not shutil.which("adb"):
         return None
     print("Trying USB (adb) ...", end=" ", flush=True)
@@ -191,7 +196,7 @@ def main():
     # Python environment App Lab builds on the board, so they're skipped.
     # scp overwrites changed files but does NOT delete files you removed
     # locally; delete those on the board by hand.
-    skip = {"__pycache__", "node_modules"}
+    skip = {"__pycache__", "node_modules", "laptop"}   # laptop/ = scripts and data that stay on the laptop
     items = [str(p) for p in sorted(app_dir.iterdir())
              if not p.name.startswith(".") and p.name not in skip]
     remote(board, f"mkdir -p {remote_app}")
