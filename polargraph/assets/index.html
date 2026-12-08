@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f3ea">
+  <title>Drawing Robot</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">✏️ Drawing Robot <span>· a tiny language model on the board picks what to draw</span></div>
+    <div class="right">
+      <span id="state" class="pill wait">connecting…</span>
+      <span id="queue" class="muted"></span>
+      <button id="stop" class="ghost danger">Stop</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card pick">
+      <h2>1 · Pick a doodle</h2>
+      <div id="gallery" class="gallery"></div>
+
+      <div class="options">
+        <div>
+          <h3>How big</h3>
+          <div id="size" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="sentence">
+        <div class="kicker">The robot will be told</div>
+        <div id="sentence" class="said">pick a doodle above</div>
+        <button id="draw" class="primary" disabled>Draw it</button>
+      </div>
+    </section>
+
+    <section class="card say">
+      <h2>2 · Or just say it</h2>
+      <form id="free">
+        <input id="text" autocomplete="off" maxlength="300"
+               placeholder='e.g. draw a little kitty, then send fred "done"'>
+        <button class="primary">Send</button>
+      </form>
+      <div class="kicker">try one</div>
+      <div id="examples" class="chips small"></div>
+      <p class="muted note">Everything typed here, picked above, or sent over MQTT goes through the same small
+        language model and the same safety check. It only draws the doodles it knows, and says no to the rest.</p>
+    </section>
+
+    <section class="card paper-card">
+      <div class="paper-head">
+        <h2>The paper</h2>
+        <button id="clear" class="ghost">New sheet</button>
+      </div>
+      <svg id="paper" viewBox="0 0 270 125" class="paper"></svg>
+      <div class="muted note">What the robot remembers drawing (it has no camera). The arm reaches a 11 × 5 cm patch; it fills the row nearest the robot first and never overlaps doodles.</div>
+    </section>
+
+    <section class="card friends">
+      <h2>3 · Talk to a classmate's robot</h2>
+      <form id="friend-form">
+        <input id="friend-name" autocomplete="off" maxlength="30" placeholder="their name, e.g. fred">
+        <input id="friend-text" autocomplete="off" maxlength="300" placeholder='message, e.g. /status'>
+        <button class="primary">Send</button>
+      </form>
+      <div class="kicker">try one</div>
+      <div id="friend-examples" class="chips small"></div>
+      <p class="muted note">Goes to <code>ME193/q/&lt;name&gt;/cmd</code>. Their status and replies show up below, plus any
+        topic you name in the message (ask them to answer "on topic tasha").</p>
+      <div id="friend-log" class="log flog"><div class="muted">No messages yet.</div></div>
+    </section>
+
+    <section class="card log-card">
+      <h2>What the robot thought</h2>
+      <div id="log" class="log"><div class="muted">Nothing yet.</div></div>
+    </section>
+  </main>
+
+  <script src="libs/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

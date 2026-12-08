@@ -1,0 +1,82 @@
+{
+"cat": [
+0,
+7
+],
+"house": [
+8,
+2
+],
+"star": [
+0,
+7
+],
+"sun": [
+1,
+8
+],
+"tree": [
+3,
+8
+],
+"fish": [
+8,
+3
+],
+"flower": [
+10,
+2
+],
+"car": [
+5,
+3
+],
+"smiley face": [
+11,
+9
+],
+"cloud": [
+0,
+9
+],
+"umbrella": [
+11,
+1
+],
+"apple": [
+11,
+5
+],
+"snowman": [
+7,
+2
+],
+"mushroom": [
+3,
+2
+],
+"ice cream": [
+11,
+3
+],
+"envelope": [
+6,
+3
+],
+"lightning": [
+1,
+2
+],
+"rainbow": [
+1,
+6
+],
+"airplane": [
+2,
+5
+],
+"candle": [
+6,
+5
+]
+}

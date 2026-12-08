@@ -1,0 +1,12 @@
+# app.yaml: The main configuration file for your Arduino App.
+
+name: Whiteboard Robot
+
+description: "A little servo arm that draws Quick, Draw! doodles. Talk to it over MQTT or the web page (port 7000); a small LLM on the board turns commands into a checked plan."
+
+icon: ✏️
+
+bricks:
+  - arduino:web_ui
+  - arduino:llm:
+      model: llamacpp:Qwen3.5-0.8B-Q4_0
