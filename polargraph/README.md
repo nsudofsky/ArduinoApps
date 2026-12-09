@@ -51,4 +51,7 @@ Measured with the earlier 10-doodle vocabulary. The test set was also used for t
 - `laptop/`: test tools and the doodle picker.
 - `cad/`: arm and wiring drawings.
 
+## CAD
+The arm's 3D model is on Onshape: [Drawing Robot arm](https://cad.onshape.com/documents/dc6721c72054602677e573bc/w/89baf199f51120cdc66921cb/e/83e01dee83a3628d5bc23e61)
+
 Project notes and calibration: `CLAUDE.md`.
